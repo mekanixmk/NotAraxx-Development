@@ -2,7 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.mintbound.workers.dev/sitemap.xml
-User-agent: *
-Allow: /
-
-Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
