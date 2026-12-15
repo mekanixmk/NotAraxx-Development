@@ -462,12 +462,7 @@ html.js #intro{background:transparent;backdrop-filter:none;-webkit-backdrop-filt
   </div>
 </section>
 
-<section class="rev" id="reviews">
-  <h2 class="reveal">What people say</h2>
-  <p class="rsub reveal">Kind words from people who have worked with or listened to our three organisations.</p>
-  <div class="lane" id="laneA"><div class="rtrack"></div></div>
-  <div class="lane back" id="laneB"><div class="rtrack"></div></div>
-</section>
+
 
 <section class="faq" id="faq">
   <div class="wrap">
@@ -755,58 +750,8 @@ html.js #intro{background:transparent;backdrop-filter:none;-webkit-backdrop-filt
   window.addEventListener('pagehide',function(){try{synth&&synth.cancel();}catch(e){}});
 })();
 </script>
-<script>
-(function(){
-  var T={c:'#3b82f6',a:'#a78bfa',m:'#f472b6'};
-  var L={c:'MintBound Technologies',a:'MintBound AI',m:'MintBound Music'};
-  var A=[
-    ['Sanjay','c','Web project client','Got my site built fast and clean. Every step was explained in simple words, and the final result looked better than I expected.'],
-    ['Vikram','a','Daily user','The AI answers feel natural and quick. I use it every day to break down hard topics, and it never talks down to me.'],
-    ['Kaushik','m','Listener','The tracks have a sound of their own. Clean mixing, great energy, and I keep coming back to the playlist.'],
-    ['Mayhem','c','Student','Practical tech lessons without the fluff. By the end of the week I had actually built something real.']
-  ];
-  var B=[
-    ['Aravind','a','Early user','Really helpful when I am stuck on code or an idea. Fast replies and always straight to the point.'],
-    ['MK','m','Collaborator','The beats hit hard. You can tell a lot of care went into every drop and every transition.'],
-    ['David','c','Client','Reliable, honest and easy to work with. Delivered on time and kept me updated the whole way.']
-  ];
-  function card(r,hide){
-    var d=document.createElement('div');d.className='rcard';d.style.setProperty('--ac',T[r[1]]);
-    if(hide)d.setAttribute('aria-hidden','true');
-    d.innerHTML='<div class="rtop"><span class="rchip">'+L[r[1]]+'</span></div><p></p><div class="rwho"><div class="rav"></div><div><div class="rname"></div><div class="rrole"></div></div></div>';
-    d.querySelector('p').textContent=r[3];
-    d.querySelector('.rav').textContent=r[0].charAt(0);
-    d.querySelector('.rname').textContent=r[0];
-    d.querySelector('.rrole').textContent=r[2];
-    return d;
-  }
-  function build(id,data){
-    var tr=document.querySelector('#'+id+' .rtrack');tr.innerHTML='';
-    var w=316,k=Math.max(1,Math.ceil(window.innerWidth*1.1/(data.length*w)));
-    var set=[];for(var i=0;i<k;i++)set=set.concat(data);
-    set.forEach(function(r){tr.appendChild(card(r,false));});
-    set.forEach(function(r){tr.appendChild(card(r,true));});
-    tr.style.setProperty('--dur',Math.round(set.length*w/45)+'s');
-  }
-  function go(){build('laneA',A);build('laneB',B);}
-  go();
-  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(go,250);});
-})();
-</script>
-<script>
-/* keep the blue spotlight under the real cursor on the moving review boxes */
-(function(){
-  var x=-1,y=-1,on=false;
-  document.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;on=true;},{passive:true});
-  (function loop(){
-    if(on){
-      var el=document.elementFromPoint(x,y),c=el&&el.closest?el.closest('.rcard'):null;
-      if(c){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(x-r.left)+'px');c.style.setProperty('--my',(y-r.top)+'px');}
-    }
-    requestAnimationFrame(loop);
-  })();
-})();
-</script>
+
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
